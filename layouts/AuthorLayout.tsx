@@ -34,20 +34,43 @@ export default function AuthorLayout({ children, content }: Props) {
             <div className="text-gray-500 dark:text-gray-400">{occupation}</div>
             <div className="text-gray-500 dark:text-gray-400">{company}</div>
 
-            <div className="my-4">
-              <div
-                data-iframe-width="150"
-                data-iframe-height="270"
-                data-share-badge-id="aecfbdec-cf64-48ba-ba84-fa2c395a37c1"
-                data-share-badge-host="https://www.credly.com"
-              ></div>
-              <div
-                data-iframe-width="150"
-                data-iframe-height="270"
-                data-share-badge-id="20720061-58c0-4a05-baa0-6159201f076b"
-                data-share-badge-host="https://www.credly.com"
-                className="my-2"
-              ></div>
+            <div className="my-2">
+              <div className="my-2">
+                <div
+                  data-iframe-width="150"
+                  data-iframe-height="270"
+                  data-share-badge-id="70bd6a54-ca9a-40ce-bcc2-d28326c050ac"
+                  data-share-badge-host="https://www.credly.com"
+                  className="my-2"
+                ></div>
+              </div>
+              <div className="my-2">
+                <div
+                  data-iframe-width="150"
+                  data-iframe-height="270"
+                  data-share-badge-id="9b45175b-b5ee-4e4d-803d-701c6cc5aca6"
+                  data-share-badge-host="https://www.credly.com"
+                  className="my-2"
+                ></div>
+              </div>
+              <div className="my-2">
+                <div
+                  data-iframe-width="150"
+                  data-iframe-height="270"
+                  data-share-badge-id="aecfbdec-cf64-48ba-ba84-fa2c395a37c1"
+                  data-share-badge-host="https://www.credly.com"
+                  className="my-2"
+                ></div>
+              </div>
+              <div className="my-2">
+                <div
+                  data-iframe-width="150"
+                  data-iframe-height="270"
+                  data-share-badge-id="20720061-58c0-4a05-baa0-6159201f076b"
+                  data-share-badge-host="https://www.credly.com"
+                  className="my-2"
+                ></div>
+              </div>
             </div>
 
             <div className="flex space-x-3 pt-6">
