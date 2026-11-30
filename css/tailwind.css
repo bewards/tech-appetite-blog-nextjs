@@ -211,6 +211,46 @@ header svg {
     right: unset;
   }
 }
+/* TL;DR callout (components/jsx/tldr.jsx) */
+.tldr__body > :first-child {
+  margin-top: 0;
+}
+.tldr__body > :last-child {
+  margin-bottom: 0;
+}
+.tldr__body > p + p {
+  margin-top: 0.75em;
+}
+/* Bold reads as a gold highlighter stroke */
+.tldr__body strong {
+  font-weight: 700;
+  color: var(--color-gray-950);
+  background-image: linear-gradient(
+    transparent 58%,
+    color-mix(in oklch, var(--color-amber-300) 70%, transparent) 58%
+  );
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding-inline: 0.1em;
+}
+.dark .tldr__body strong {
+  color: var(--color-white);
+  background-image: linear-gradient(
+    transparent 62%,
+    color-mix(in oklch, var(--color-amber-400) 45%, transparent) 62%
+  );
+}
+
+/* Optional wrapping quotes: single inline run, or first/last paragraph */
+.tldr--quotes .tldr__body:not(:has(> p))::before,
+.tldr--quotes .tldr__body > p:first-child::before {
+  content: "\201C";
+}
+.tldr--quotes .tldr__body:not(:has(> p))::after,
+.tldr--quotes .tldr__body > p:last-child::after {
+  content: "\201D";
+}
+
 .md__blockquote--small {
   &&::after,
   &&::before {

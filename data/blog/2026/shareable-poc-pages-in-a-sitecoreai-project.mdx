@@ -9,10 +9,11 @@ authors: ['default']
 ---
 
 import PocPageComposition from '@/components/jsx/poc-page-composition'
+import TLDR from '@/components/jsx/tldr'
 
 Getting a component in front of product owners and designers, inside the real site, before the content model settles usually means a template, a rendering, a datasource, a page item, and a publish to Edge in every environment you want to demo in, plus the cleanup afterwards. On our SitecoreAI (formerly XM Cloud) build, we skip all of that with a reserved file extension.
 
-> TLDR: Name POC pages `*.dev.tsx` under `pages/poc/` and only add `dev.tsx` / `dev.ts` to `pageExtensions` outside production. Every developer gets a shareable `/poc/<name>` URL on lower environments that borrows a real Sitecore page's header, footer, styles, and dictionary, without creating a single Sitecore item. The catch: in the Pages Router, `demo.dev.tsx` still ends in `.tsx`, so a production build doesn't drop the page, it just moves it to `/poc/demo.dev`. Strip `.dev` pages in your production CI build and add a post-build guard. The App Router doesn't have this problem.
+<TLDR>Name POC pages `*.dev.tsx` under `pages/poc/` and only add `dev.tsx` / `dev.ts` to `pageExtensions` outside production. Every developer gets a shareable `/poc/<name>` URL on lower environments that borrows a real Sitecore page's header, footer, styles, and dictionary, without creating a single Sitecore item. The catch: in the Pages Router, `demo.dev.tsx` still ends in `.tsx`, so a production build doesn't drop the page, it just moves it to `/poc/demo.dev`. Strip `.dev` pages in your production CI build and add a post-build guard. The App Router doesn't have this problem.</TLDR>
 
 Verified on Next.js 16.2 (Pages Router, webpack build), Sitecore Content SDK 2.0.2, and Node 24.
 

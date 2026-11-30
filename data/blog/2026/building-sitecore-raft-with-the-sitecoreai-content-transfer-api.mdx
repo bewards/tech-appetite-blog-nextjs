@@ -11,12 +11,13 @@ authors: ['default']
 import VideoResponsive from '@/components/jsx/video-responsive'
 import GithubRepoCard from '@/components/jsx/github-repo-card'
 import ContentTransferFlow from '@/components/jsx/content-transfer-flow'
+import TLDR from '@/components/jsx/tldr'
 
 I've been doing too much legacy serialization transfers between environments lately — breaking large chunks of content down into steps via serialization tagging, kicking off `dotnet sitecore ser push -n uat -i tags:[FunctionSites]`, and hoping my laptop doesn't time out before the content push finishes. 
 
 So when Sitecore announced the new **Content Transfer API** for SitecoreAI, I had a proof of concept running locally the very next day. I've been running it consistently the entire week since, and I'm ecstatic to share a iteration that contains a step-by-step wizard I'm calling **Sitecore Raft** (a play off the .raif file extension used by the API). While the entire app can be automated, I chose to break it down into discrete steps to make it easier to follow and understand.
 
-> TLDR: The new Content Transfer API (paired with the Item Transfer API) turns environment-to-environment content migration into a headless, automatable, observable pipeline — the source packages its own content server-side and the target consumes it, with no developer workstation in the hot path. It's a different tool than Sitecore Content Serialization with coarser controls, and there are a handful of gotchas the docs don't tell you — including one merge strategy that can take your CM down.
+<TLDR>The new Content Transfer API (paired with the Item Transfer API) turns environment-to-environment content migration into a headless, automatable, observable pipeline — the source packages its own content server-side and the target consumes it, with no developer workstation in the hot path. It's a different tool than Sitecore Content Serialization with coarser controls, and there are a handful of gotchas the docs don't tell you — including one merge strategy that can take your CM down.</TLDR>
 
 <GithubRepoCard
   repo="bewards/Sitecore-Raft"

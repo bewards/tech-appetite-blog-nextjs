@@ -8,11 +8,13 @@ images: ['/static/images/blog-thumbnails/500x300_SitecoreAI.png']
 authors: ['default']
 ---
 
+import TLDR from '@/components/jsx/tldr'
+
 Our authoring team came across an odd scenario in XM Cloud Page Builder: they could happily edit text on their permission-allowed pages, but the moment they went to upload or change media, they were left with a very high-level toast error in the bottom-left corner of the canvas — _"an error prevented the operation from completing"_.
 
 ![Page Builder toast error: an error prevented the operation from completing](/static/images/blog-content-images/page-builder-media-upload-fails-for-page-owner-roles/page-builder-error_no-permissions-for-operation.png)
 
-> TLDR: A "Page Owner" permission model that breaks inheritance on the media library, combined with the SXA `$siteMedia` token on an Image field, leaves the context user unable to resolve the field's data source. The fix is to grant read access to the SXA Site Virtual Media Folder.
+<TLDR>A "Page Owner" permission model that breaks inheritance on the media library, combined with the SXA `$siteMedia` token on an Image field, leaves the context user unable to resolve the field's data source. The fix is to grant read access to the SXA Site Virtual Media Folder.</TLDR>
 
 ## The Permission Model
 

@@ -33,8 +33,8 @@ Match this voice. It was distilled from the existing posts in `data/blog`.
 - **Structure:**
   - Short context-setting intro explaining *what* the feature/area is and *why* it
     matters before diving in.
-  - For troubleshooting posts: a `>` blockquote **TLDR** near the top, and a bold
-    **In Summary** / italic recap near the end.
+  - **Every post** gets a `<TLDR>` callout near the top (see **TLDR** below).
+    Troubleshooting posts also end with a bold **In Summary** / italic recap.
   - Descriptive `##`/`###` headings following a narrative arc — *The Issue →
     investigation → The Fix* for troubleshooting; *Prerequisites → numbered steps* for
     recipes/tutorials.
@@ -55,6 +55,41 @@ Match this voice. It was distilled from the existing posts in `data/blog`.
 - **No filler.** Every paragraph must support the technical solution. Cut marketing
   fluff, restated headings, and generic "in today's fast-paced world" intros.
 
+### TLDR (required on every post)
+
+Every post has a TLDR built with the `TLDR` component (`components/jsx/tldr.jsx`), not
+a `>` blockquote. It renders a gold-bordered callout with a "TL;DR" badge.
+
+- **Placement:** right after the short intro paragraph(s), before the first `##`
+  heading (and before any "Verified on…" line).
+- **Content:** 3–5 sentences that get straight to the point: the problem, the fix, and
+  the one caveat or trap worth knowing. A reader who stops here should know what broke
+  and what to do about it.
+- **Plain language first.** Describe what things *do*, not their internals. Use inline
+  code only for the few names a reader needs to recognize or search for (the key API,
+  component, or setting): usually 1–3 code spans, never a sentence that's mostly code.
+  Leave config values, conditions, and secondary names for the body.
+- **Emphasis:** optionally bold the single key takeaway with `**…**`. It renders with a
+  gold highlighter stroke, so use it once at most.
+- **No "TLDR:" prefix** (the badge already says it). Quotes and italics are off by
+  default; only pass `quotes` / `italic` if the notes ask for them.
+- **MDX syntax:** import it after the frontmatter with the other imports, and keep a
+  blank line after the closing tag. Write a single paragraph inline:
+
+  ```mdx
+  import TLDR from '@/components/jsx/tldr'
+
+  Intro paragraph…
+
+  <TLDR>The problem in one sentence. The fix, with the `keyApiName` that matters. **The
+  one thing to remember.** The caveat.</TLDR>
+
+  ## First heading
+  ```
+
+  For multiple paragraphs, put the content on its own lines with blank lines inside the
+  tags. Don't use raw `{`, `}` or `<` in TLDR text outside code spans.
+
 ---
 
 ## Workflow
@@ -62,7 +97,7 @@ Match this voice. It was distilled from the existing posts in `data/blog`.
 ### 1. Scan `.genblog/`
 
 List the **direct child folders** of `.genblog/`. A folder is **pending** if its name
-does **not** contain the literal substring `[done]`. Process **every** pending folder in
+does **not** contain the literal substring `[done]` or `[hold]`. Process **every** pending folder in
 this run.
 
 If there are no pending folders, say so and stop.
@@ -180,8 +215,9 @@ Report the before → after sizes in the per-folder summary.
 
 ### 7. Suggest custom JSX components (optional)
 
-Existing reusable components live in `components/jsx/` (e.g. `iframe-responsive`,
-`video-responsive`, `blockquote`, `azure-network-access-table`). If the post would
+Existing reusable components live in `components/jsx/` (e.g. `tldr` (always used, see
+**TLDR** above), `iframe-responsive`, `video-responsive`, `github-repo-card`,
+`blockquote`, `azure-network-access-table`). If the post would
 benefit from one that doesn't exist yet (e.g. an embedded responsive video, a comparison
 table), **propose** creating it during the confirmation step. To use one in MDX, add an
 import after the frontmatter, e.g.:
@@ -205,6 +241,9 @@ Write the post in the Voice & Tone DNA above. Preserve the author's real artifac
 `post.txt` verbatim where they matter — code blocks, JSON, stack traces, GUIDs, paths,
 endpoints — these are the substance. Structure with clear headings and the appropriate
 narrative arc. Keep it concise.
+
+Include the `<TLDR>` callout after the intro (see **TLDR** above). Write it last, once
+the body is settled, so it summarizes what the post actually says.
 
 ### 9. Confirm, then write (per folder)
 
@@ -240,6 +279,7 @@ Do this for every pending folder, confirming each one individually.
 | Image ref syntax in notes | `insert "filename.png"` |
 | `draft` | always `false` |
 | Max tags | 5 |
+| TLDR | `<TLDR>` from `@/components/jsx/tldr` on **every** post, after the intro; plain language, 1–3 code spans max |
 | Custom components | `components/jsx/` (import after frontmatter) |
 | Mark done | rename folder + ` [done]` **after approval** |
 

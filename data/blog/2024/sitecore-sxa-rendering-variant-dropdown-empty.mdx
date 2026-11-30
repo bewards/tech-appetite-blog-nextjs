@@ -8,9 +8,11 @@ images: ['/static/images/blog-thumbnails/500x300_sitecore-sxa.png']
 authors: ['default']
 ---
 
+import TLDR from '@/components/jsx/tldr'
+
 SXA Rendering Variants are a building-block feature in Sitecore Experience Accelerator (SXA) that allow content authors to switch between different presentations of a component. They are important because they provide flexibility and efficiency in content presentation, enabling rapid changes to the look and feel of components directly within the Experience Editor. This empowers marketers and content editors to tailor the user experience dynamically, ensuring that the content is displayed in the most effective way for different contexts and audiences.
 
-> TLDR: Pages upgraded from an older version of SXA are not accounted for in the SXA Variant Switcher JavaScript, resulting in the variant switcher dropdown being blank in Experience Editor.
+<TLDR>Pages upgraded from an older version of SXA are not accounted for in the SXA Variant Switcher JavaScript, resulting in the variant switcher dropdown being blank in Experience Editor.</TLDR>
 
 ## The Issue
 The OOTB SXA Title component comes with a "Default" Rendering Variant, as do most variants. We went ahead and updated more rendering variants, H1 - H6, using scriban, and decided that we no longer needed the default variant. After deleting the default variant and deploying to our Test environment, I noticed on a page in Experience Editor that the rendering variant dropdown switcher Label was empty:
