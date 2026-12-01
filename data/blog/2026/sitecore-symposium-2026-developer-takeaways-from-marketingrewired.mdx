@@ -114,7 +114,7 @@ Rob's execution controls stood out most to me. In his words: _"This isn't a case
 - **Run-state file:** stop halfway, shut the laptop and resume the next day, instead of relying on a context window full of chat history.
 - **Approval gates:** enough human-in-the-loop control that he's comfortable walking away.
 
-The demo built an **image gallery with a lightbox**, "not Hello World." QA caught one of the ~27 acceptance criteria failing on the first pass, sent it back to Build, and the second pass went green. The whole run took about **30 minutes and about $8 in tokens** on his personal Claude Pro plan. The output was standard React using Content SDK field components (fully editable in Pages) with unit tests. The CMS step was still manual: he followed the generated guide in the UI and serialized the items back to disk, rather than letting an agent write SCS YAML directly, because "there's too many IDs that need to map up."
+The demo built an **image gallery with a lightbox**, "not Hello World." QA caught one of the ~27 acceptance criteria failing on the first pass, sent it back to Build, and the second pass went green. The whole run took about **30 minutes and about \$8 in tokens** on his personal Claude Pro plan. The output was standard React using Content SDK field components (fully editable in Pages) with unit tests. The CMS step was still manual: he followed the generated guide in the UI and serialized the items back to disk, rather than letting an agent write SCS YAML directly, because "there's too many IDs that need to map up."
 
 I asked whether the build agent could drop to a cheaper model since it's handed such a detailed plan. The answer: **Sonnet** for the build agent ("it doesn't have to think at all"), and **Opus 5.5** for the spec and implementation guide, where the heavy reasoning happens. Choosing a model per subagent was his biggest win from going Claude Code-specific.
 
@@ -157,7 +157,7 @@ Christian measured his builds:
 - **Hiking site:** 34 hours of agent time (he had it redo the design "over and over," and design burns tokens) and about 2.5 hours of his time.
 - **Items:** nearly **2,000** templates, structure and content items in a day or two. A properly structured site, "not AI slop."
 - **Inline editing:** 89% of all fields are inline-editable, which is 100% of the fields that _can_ be (multilist and droplink fields never are).
-- **Cost:** his first project burned about **$2,000** in tokens, with Opus doing everything and one developer agent sitting on an 800k-token context. With context engineering, Opus reserved for the orchestrator and the spec "grilling," and **Sonnet for all development**, a full site now costs **under $500**.
+- **Cost:** his first project burned about **\$2,000** in tokens, with Opus doing everything and one developer agent sitting on an 800k-token context. With context engineering, Opus reserved for the orchestrator and the spec "grilling," and **Sonnet for all development**, a full site now costs **under \$500**.
 
 Two caveats if you go looking at the repos. The flow is a read-only export of his private setup, and its README says it may not run end-to-end from the export. And some of what he showed (Gemini image generation, a Lighthouse agent that opens GitHub issues for another agent to fix, phone notifications) isn't in the public version. The skills, on the other hand, are meant to be installed as-is.
 
