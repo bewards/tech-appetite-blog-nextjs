@@ -1,0 +1,92 @@
+---
+title: 'Sitecore Symposium 2026: Marketing Takeaways from #MarketingRewired'
+date: '2026-11-19'
+summary: 'Symposium 2026 introduced MarketingIQ, a SitecoreAI module that turns signals, like what AI answers say about your brand through Scrunch, into coordinated and approved marketing work. Here is what it does, who gets it, and when it rolls out.'
+tags: ['Sitecore', 'Sitecore AI', 'Sitecore Symposium', 'SitecoreSYM', 'MarketingRewired']
+draft: false
+images:
+  [
+    '/static/images/blog-thumbnails/500x300_SitecoreSymposium26.png',
+    '/static/images/blog-content-images/sitecore-symposium-2026-marketing-takeaways-from-marketingrewired/marketingiq-keynote-launch-stage.jpg',
+  ]
+authors: ['default']
+layout: 'PostBanner'
+---
+
+import TLDR from '@/components/jsx/tldr'
+import BlockQuote from '@/components/jsx/blockquote'
+
+Symposium 2026 handed the main stage back to marketers, and the headline was **MarketingIQ**: a new SitecoreAI module that Sitecore's CEO Eric Stine pitched as "marketing that builds, runs, and improves itself," with Scrunch feeding it what AI answers say about your brand. This is my marketing-side read. For the harness engineering, Marketplace and roadmap sessions, see my [developer takeaways](/blog/2026/sitecore-symposium-2026-developer-takeaways-from-marketingrewired).
+
+<TLDR>MarketingIQ is a new SitecoreAI module that pulls together your content, brand rules and customer data, hands the work to agents, and keeps people approving the decisions that matter. Scrunch, now a Sitecore company, supplies the signal: how AI answer engines see your brand and where competitors are getting cited instead. **SitecoreAI customers get MarketingIQ at no extra charge, and Scrunch is what fully unlocks it.** XM/XP 10.2+ customers can get it too, but only with a SitecoreAI agreement and Scrunch, and the MarketingIQ MCP server starts rolling out in December.</TLDR>
+
+## MarketingIQ with Scrunch
+
+<BlockQuote content="I have railed against unitaskers for 20 years. — Alton Brown" size="small" />
+
+If you've watched _Good Eats_, you know Alton Brown's rule: a tool that only does one thing doesn't earn a spot in the kitchen (he makes an exception for the fire extinguisher). Eric Stine described today's marketer as the "general contractor" of their tech stack: finding the opportunity, carrying context from one tool to the next, coordinating people and systems, then waiting to find out whether it worked. Bolting an AI assistant onto each of those applications makes every individual task faster, but it's a drawer full of unitaskers. Nobody owns the whole dish.
+
+MarketingIQ is Sitecore's answer: one loop instead of a drawer of gadgets. A goal or a signal comes in. MarketingIQ pulls in the context (brand voice, approved claims, products, audiences, approved assets). Agents handle the research, briefs, copy, pages and brand checks in parallel, and people approve before anything ships. Results then flow back in as context for the next round.
+
+Scrunch supplies the signal. Its CEO put the problem plainly: by the time a buyer reaches your website, if they ever do, "the shortlist has already been written." Most brands don't need more content; the models just aren't finding the content they already have. Scrunch shows how answer engines represent your brand, and its **Agent Pages** serve AI traffic a clean, machine-readable version of your site. In the keynote demo, one page dropped from a staggering **123,916 tokens to 1,355**.
+
+According to the IFS CMO, IFS took its **citation rate from under 50% to over 75% across 10 languages** on its target phrases, and attributed **€11 million in pipeline** directly to AI search. With MarketingIQ early access, they now build campaigns in hours instead of weeks.
+
+A Thursday breakout on configuring Scrunch was the most practical marketing session I sat in. Get the setup wrong and "you're going to be making decisions off of the wrong and inaccurate data." Four tips worth keeping:
+
+- **Your footprint is bigger than your .com.** Ask AI whether a partner is financially safe and it reads your financial reports. Ask whether you're a growing company and it reads your careers page.
+- **Competitors are anyone who solves the same need.** McDonald's isn't only up against Burger King and Taco Bell. When someone asks AI for dinner ideas, it's also up against a grocery store rotisserie chicken. Scrunch flags the entities taking share of voice so you can add them to your mix.
+- **Personas warm up the model.** Real prompts carry memory and context (where you live, your family, your budget), so Scrunch frames each prompt for a persona before asking it.
+- **Build prompts from real demand, not from your own website.** Scrunch draws on millions of opted-in panel prompts each month to mirror what people actually ask, then you layer in strategy: the categories and markets you're moving into, not just where you already win.
+
+<ImageCarousel
+  slidesToShow={1}
+  aspect="1600 / 739"
+  images={[
+    {
+      src: '/static/images/blog-content-images/sitecore-symposium-2026-marketing-takeaways-from-marketingrewired/marketingiq-context-sources-keynote.jpg',
+      alt: 'Keynote slide with MarketingIQ at the center of nine context sources: campaign brief, brand knowledge, AI search signals, content, audience data, product information, market signals, performance data and approved assets',
+      caption:
+        'What MarketingIQ draws on: brief, brand, AI search signals, content, audiences, products, market signals, performance and approved assets',
+    },
+    {
+      src: '/static/images/blog-content-images/sitecore-symposium-2026-marketing-takeaways-from-marketingrewired/scrunch-agent-page-token-reduction-demo.jpg',
+      alt: 'Scrunch Agent Pages demo on the keynote stage comparing a human-facing web page with its stripped-down, machine-readable agent version',
+      caption: 'Scrunch Agent Pages: 123,916 tokens for the human page, 1,355 for the agent version (98.9% less)',
+    },
+    {
+      src: '/static/images/blog-content-images/sitecore-symposium-2026-marketing-takeaways-from-marketingrewired/marketingiq-goal-to-learning-loop-booth-display.jpg',
+      alt: 'Sitecore booth screen showing the MarketingIQ flow from a goal or signal, through contextual intelligence and agent orchestration, to outcomes and a learning loop',
+      caption:
+        'At the booth: a goal or signal, agents working in parallel, people approving, and results feeding back in',
+    },
+    {
+      src: '/static/images/blog-content-images/sitecore-symposium-2026-marketing-takeaways-from-marketingrewired/scrunch-ceo-banner.jpg',
+      alt: 'The Scrunch CEO speaking on the MVP Summit stage beside his speaker card',
+      caption: 'The Scrunch CEO at the MVP Summit',
+    },
+  ]}
+/>
+
+MarketingIQ has to pass the test Alton gives every gadget and earn its spot by doing more than one job. On paper it passes, because a single loop connects the signal, the context, the work and the results.
+
+## Rollout Assumptions
+
+Here's who gets what, per Sitecore COO Dave Tilbury's keynote:
+
+| Customer | What you get | What it takes |
+| --- | --- | --- |
+| **SitecoreAI** (CMS and/or DAM) | MarketingIQ in your environment | Nothing extra, it's included at no charge |
+| **SitecoreAI + Scrunch** | The full loop: AI visibility signals plus MarketingIQ | A Scrunch purchase |
+| **XM/XP 10.2+** | An XM/XP version of MarketingIQ that works with your existing environment while you migrate | A signed SitecoreAI agreement **and** a Scrunch purchase |
+
+A few more details from the week:
+
+- **Other platforms:** Eric Stine extended the offer to customers running AEM, Optimizely, Bynder, Aprimo, Orange Logic "or literally anything else," with any SitecoreAI agreement.
+- **Scrunch for SitecoreAI customers:** a 12-month offer, positioned as a limited trial. It's "enough to see the power," but not enough to run a full enterprise program. The exact limits are still to come.
+- **Sitecore Advantage:** a new forward-deployed engineering service within Sitecore 360 to help customers adopt capabilities like MarketingIQ. It's the default for new SitecoreAI customers, existing Sitecore 360 customers will be approached account by account, and it's positioned to work alongside partners, not replace them.
+
+On stage, MarketingIQ was "live next week" for SitecoreAI customers. In practice, plan for a phased rollout:
+
+> [!NOTE]
+> **Update (November 27, 2026):** Per the Sitecore team, the Scrunch integration within SitecoreAI is already available, but the MarketingIQ MCP server and additional MarketingIQ capabilities are expected to start rolling out in December.

@@ -1,0 +1,339 @@
+---
+title: 'Sitecore Symposium 2026: Developer Takeaways from #MarketingRewired'
+date: '2026-11-16'
+summary: 'Symposium 2026 put marketing back on the main stage with MarketingIQ, but the developer sessions were the highlight: agent harnesses that take a brief to a live SitecoreAI site, a Marketplace roadmap with a credentials manager and event subscriptions, a clearer picture of SitecoreAI DAM, and what is next on the SitecoreAI roadmap.'
+tags: ['Sitecore', 'Sitecore AI', 'Sitecore Symposium', 'SitecoreSYM', 'MarketingRewired']
+draft: false
+images:
+  [
+    '/static/images/blog-thumbnails/500x300_SitecoreSymposium26.png',
+    '/static/images/blog-content-images/sitecore-symposium-2026-developer-takeaways-from-marketingrewired/sitecore-mvps-at-the-summit_banner-photo.jpg',
+  ]
+authors: ['default']
+layout: 'PostBanner'
+---
+
+import TLDR from '@/components/jsx/tldr'
+import GithubRepoCard from '@/components/jsx/github-repo-card'
+import HarnessOrchestrationFlow from '@/components/jsx/harness-orchestration-flow'
+
+**Agenda**
+
+<TOCInline toc={props.toc} fromHeading={2} toHeading={3} />
+
+That's a wrap on Sitecore Symposium 2026 #MarketingRewired. Now that the FAA's recent troubles are behind us and everyone, domestic and international, has been cleared for takeoff ✈️, it's time to dig into the developer sessions. For the marketing side of the MarketingIQ reveal, head over to my [marketing-centric takeaways](/blog/2026/sitecore-symposium-2026-marketing-takeaways-from-marketingrewired).
+
+Last year's [SitecoreAI reveal](/blog/2025/sitecore-symposium-recap) was a lot to absorb: exciting, at times overwhelming, with more than a few "head in the clouds" moments. This year the main stage went back to marketing, and I think most developers were glad it did. Without a new platform to digest, we got to focus on how AI is already changing the way we build, and that's exactly what the breakout sessions delivered.
+
+<TLDR>MarketingIQ owned the keynote, but under the hood it's a context and orchestration layer that marketers reach from Claude, Teams or Slack through APIs and MCP. In the harness engineering sessions, Sitecore's own developers showed agent pipelines that take a backlog item, or a one-line brief, all the way to working, inline-editable SitecoreAI components and sites. **The pieces (rules, skills, agents) are copy and paste, but the flow is yours to build.** Marketplace is getting a credentials manager, per-API access and more event subscriptions, and the DAM naming needs untangling: Content Hub, the Media Library (beta) and the classic Media Library are three different things.</TLDR>
+
+## MarketingIQ from an Architect's Lens
+
+I'll leave the pitch to the marketing post. From an architecture standpoint, [MarketingIQ](https://www.sitecore.com/platform/marketing-iq) is a new SitecoreAI module that sits _above_ the CMS, the DAM and Scrunch (now "a Sitecore company") as a shared context and orchestration layer. It's included for every SitecoreAI customer, and adding Scrunch is what "fully unlocks" it.
+
+Sitecore's CPO framed it around four pillars, and each one has a developer angle:
+
+- **Access:** marketers can start in Claude, in a guided experience inside SitecoreAI, or in an interface your team vibe-codes for them. All of it runs on **APIs + MCP** underneath, so the integration surface is an API contract, not another UI to customize.
+- **Context:** before generating anything, it checks which products qualify, which audiences care and which claims are legally approved. Context also comes from _outside_ Sitecore through MCP, APIs, Sitecore Connect and Marketplace: CRM, commerce, analytics. Expect clients to ask for those connections.
+- **Action:** **signal subscriptions** "tap you on the shoulder" in Teams, Slack or email (a Scrunch visibility gap, a market change), and MarketingIQ coordinates the tasks and their dependencies. Some run in parallel, some go to agents, some wait for a human.
+- **Control:** boundaries on who can request work, what agents can do and which decisions need a human, per brand and per market. The example that stuck with me: if a source document has a wrong claim, MarketingIQ traces the claim back to its source and finds every page, email and ad that used it, so the fix carries everywhere.
+
+```mermaid
+flowchart LR
+  accTitle: MarketingIQ from an architect's view
+  accDescr: Marketers work in Claude, Teams, Slack, email or the SitecoreAI guided UI, which reach MarketingIQ through APIs and MCP. MarketingIQ holds context, action and control. SitecoreAI CMS, SitecoreAI DAM and Scrunch feed it from inside Sitecore, and external systems such as CRM, commerce and analytics connect through MCP, APIs, Sitecore Connect and Marketplace.
+  subgraph ACCESS["Where marketers work"]
+    A1["Claude and other assistants"]
+    A2["Teams · Slack · email"]
+    A3["SitecoreAI guided UI"]
+  end
+  subgraph MIQ["MarketingIQ"]
+    M1["Context<br/>brand, approved claims, audiences"]
+    M2["Action<br/>signal subscriptions + orchestration"]
+    M3["Control<br/>permissions, approvals, audit trail"]
+  end
+  subgraph SC["Inside SitecoreAI"]
+    S1["SitecoreAI CMS"]
+    S2["SitecoreAI DAM"]
+    S3["Scrunch<br/>AI visibility signals"]
+  end
+  EXT["External systems<br/>CRM · commerce · analytics"]
+  ACCESS -->|"APIs + MCP"| MIQ
+  SC --> MIQ
+  EXT -->|"MCP, APIs, Connect, Marketplace"| MIQ
+```
+
+> [!NOTE]
+> **Update (November 27, 2026):** Per the Sitecore team, the Scrunch integration within SitecoreAI is already available, but the MarketingIQ MCP server and additional MarketingIQ capabilities are expected to start rolling out in December.
+
+## Tech Sessions of Interest
+
+### Harnessing AI for Development
+
+If you only caught one developer session, this should have been it. It was really two back-to-back talks: Rob Earlam, whose team owns Sitecore's developer experience (the CLI, SDKs and dev tooling), followed by Christian Hahn. Rob traced the idea back to an OpenAI post on "harness engineering" from January, along with its analogy: AI is a horse. It's fast and powerful, and if you just try to ride it you're going to have a bad time. A harness lets you use that speed while controlling both the journey _and_ the destination.
+
+#### Rob Earlam: a harness for repeatable features
+
+Rob described three layers:
+
+| Layer                     | What lives there                                                                                                                         |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| **Custom harness**        | Your agents, skills, MCP tools, hooks and markdown configuration (coding standards, design guidelines). Your domain and ways of working. |
+| **Off-the-shelf harness** | Claude Code, VS Code with Copilot, Cursor. Gives the model access to your files and tooling.                                             |
+| **Model**                 | The LLM doing the reasoning.                                                                                                             |
+
+The custom layer doesn't replace the off-the-shelf one; it gives it a **repeatable process** to follow. His pipeline is modeled on the classic SDLC, and the agents in [his repo](https://github.com/robearlam/sitecoreai-harness-engineering) line up one-to-one with it. The orchestrator itself is a skill (`run-task`), not an agent:
+
+```mermaid
+flowchart TB
+  accTitle: Rob Earlam's harness pipeline
+  accDescr: Three stages, top to bottom. Kick off: a backlog item becomes a task definition through the new-task skill, the only interactive step, a human reviews it, and the run-task skill starts the orchestrator. Plan: the orchestrator runs the product owner spec, feature design and tech lead agents in order. Build, verify and hand off: the build agent writes code, QA checks every acceptance criterion and can send work back to build one or two times, and when QA passes the CMS config agent writes a markdown guide that a human follows to configure the CMS and serialize.
+  subgraph KICK["1 · Kick off: the only chat step"]
+    direction LR
+    BL["Backlog item"] -->|"/new-task + Q&A"| TD["Task definition<br/>human review"] -->|"/run-task"| O{{"Orchestrator skill"}}
+  end
+  subgraph PLAN["2 · Plan: agents run in order"]
+    direction LR
+    PO["PO spec<br/>acceptance criteria"] --> FD["Feature design<br/>design doc"] --> TL["Tech lead<br/>implementation plan"]
+  end
+  subgraph SHIP["3 · Build, verify, hand off"]
+    direction LR
+    B["Build<br/>code + review"] --> QA["QA<br/>checks every criterion"]
+    QA -- "fail, 1–2 retries" --> B
+    QA -- "pass" --> CMS["CMS config<br/>markdown guide"] --> H["Human: configure CMS<br/>+ serialize"]
+  end
+  KICK --> PLAN --> SHIP
+```
+
+Rob's execution controls stood out most to me. In his words: _"This isn't a case of telling the model 'don't make mistakes.' You create a workflow where it's not possible for the model to make them."_
+
+- **Input-stage contracts:** each agent reads only the named inputs it's given. No rummaging through the codebase.
+- **Protected governance:** agent rules are editable by a human only.
+- **Bounded loops:** QA can bounce work back to Build, usually once or twice. More than that means an earlier step is wrong.
+- **Artifact verification:** an agent _saying_ it's done isn't enough. The orchestrator checks that the spec, code or CMS guide actually exists on disk before moving on.
+- **Run-state file:** stop halfway, shut the laptop and resume the next day, instead of relying on a context window full of chat history.
+- **Approval gates:** enough human-in-the-loop control that he's comfortable walking away.
+
+The demo built an **image gallery with a lightbox**, "not Hello World." QA caught one of the ~27 acceptance criteria failing on the first pass, sent it back to Build, and the second pass went green. The whole run took about **30 minutes and about $8 in tokens** on his personal Claude Pro plan. The output was standard React using Content SDK field components (fully editable in Pages) with unit tests. The CMS step was still manual: he followed the generated guide in the UI and serialized the items back to disk, rather than letting an agent write SCS YAML directly, because "there's too many IDs that need to map up."
+
+I asked whether the build agent could drop to a cheaper model since it's handed such a detailed plan. The answer: **Sonnet** for the build agent ("it doesn't have to think at all"), and **Opus 5.5** for the spec and implementation guide, where the heavy reasoning happens. Choosing a model per subagent was his biggest win from going Claude Code-specific.
+
+His advice for building your own:
+
+- **Start with one agent** that solves a real problem. Iterate on it, then add a second and a third. Wait until you have three or four working agents before adding an orchestrator.
+- **Measure** token cost per feature and QA iteration counts. "It's no good if your builds finish really quickly but you're going through 10 iterations with QA."
+- **Fork the repo as a learning exercise, don't copy-paste it into your project.** It's a half-built site with open backlog items left for you to finish.
+
+One idea I'm taking back to our team: keep `backlog.md` and the specs in a tracker like Jira and let the agents read them through its MCP server, so the tracker stays the source of truth instead of the repo.
+
+<GithubRepoCard
+  repo="robearlam/sitecoreai-harness-engineering"
+  description="A PoC showing how you can leverage Harness Engineering to automate the creation of a SitecoreAI site built using Next.js and the Content SDK."
+  language="TypeScript"
+/>
+
+#### Christian Hahn: never leave the IDE
+
+Christian picked up exactly where Rob left off: the manual CMS step. In his earlier SUGCON talks he vibe-coded a site, which worked until he hit item management: templates, renderings and datasources for every component meant leaving the IDE over and over. His closing slide summed up where he ended up: **"You leave the IDE to decide. Never to operate."**
+
+His harness starts from a one-prompt brief ("a hiking website") and runs all the way to a published site. Here's how the orchestration works inside a Content SDK app, based on his public flow export:
+
+<HarnessOrchestrationFlow />
+
+A few things make this work:
+
+- **The orchestrator only coordinates.** The main Claude Code session plays "Team Lead": it asks the up-front questions once, then spawns each specialist as an isolated subagent with a pinned model and _only_ the file paths it needs. The Developer never sees the full spec, just its task. Too little context is bad; too much and the agent "is totally lost and hallucinates."
+- **The Developer agent builds the Sitecore side too.** Each component tranche creates the React component plus its JSON rendering, datasource template and Available Renderings entry through Authoring GraphQL, then runs `ser pull` into `cm/`. That's the step Rob was still doing by hand.
+- **Content is authored through the Marketer MCP.** A Content Author agent learns the brand voice and the available components, then writes the pages.
+- **Gates stop the run only if you keep them.** On his demo run he kept exactly one: Design.
+
+Rules are where he saw the most immediate improvement. One says every component must be inline-editable wherever possible, or it's a build failure. Another came from pain: an agent once wrote **multilist values separated by spaces instead of the proper delimiter** and "totally broke my instance." He had a skill for it, but the skill wasn't loaded, so it became a rule.
+
+![Christian Hahn's slide: rules, skills and agents are universal and can be taken as-is, commands are opinionated, and the flow is yours to build](/static/images/blog-content-images/sitecore-symposium-2026-developer-takeaways-from-marketingrewired/harness-rules-skills-commands-flow-slide.jpg)
+
+Christian measured his builds:
+
+- **First demo site:** 4 hours of agent time and 42 minutes of his own, mostly approving the design and course-correcting. It still took ~40 hours elapsed, because the agent kept waiting on him while he was getting coffee. Now it notifies his phone.
+- **Hiking site:** 34 hours of agent time (he had it redo the design "over and over," and design burns tokens) and about 2.5 hours of his time.
+- **Items:** nearly **2,000** templates, structure and content items in a day or two. A properly structured site, "not AI slop."
+- **Inline editing:** 89% of all fields are inline-editable, which is 100% of the fields that _can_ be (multilist and droplink fields never are).
+- **Cost:** his first project burned about **$2,000** in tokens, with Opus doing everything and one developer agent sitting on an 800k-token context. With context engineering, Opus reserved for the orchestrator and the spec "grilling," and **Sonnet for all development**, a full site now costs **under $500**.
+
+Two caveats if you go looking at the repos. The flow is a read-only export of his private setup, and its README says it may not run end-to-end from the export. And some of what he showed (Gemini image generation, a Lighthouse agent that opens GitHub issues for another agent to fix, phone notifications) isn't in the public version. The skills, on the other hand, are meant to be installed as-is.
+
+<GithubRepoCard
+  repo="Chris1415/sitecore-skills-pocs"
+  description="Agent Skills capturing Sitecore domain knowledge (Content SDK, SitecoreAI, Marketplace, Blok). Personal proof of concept, not an official Sitecore product."
+  language="JavaScript"
+  languageColor="#f1e05a"
+/>
+
+<GithubRepoCard
+  repo="Chris1415/agentic.hahn-solo.content-sdk.greenfield.developer"
+  description="Personal example of an agentic delivery flow for Sitecore Content SDK head apps. Read-only export, not an official Sitecore product."
+  language="JavaScript"
+  languageColor="#f1e05a"
+/>
+
+Official tooling is catching up, too. The [Sitecore Developer MCP server](https://doc.sitecore.com/sai/en/developers/sitecoreai/sitecore-developer-mcp-server.html) went into beta on November 13 (Christian hasn't wired it into his harness yet), Content SDK skills already exist, and an official Sitecore skills repository is in progress.
+
+<ImageCarousel
+  slidesToShow={1}
+  aspect="1600 / 739"
+  images={[
+    {
+      src: '/static/images/blog-content-images/sitecore-symposium-2026-developer-takeaways-from-marketingrewired/harness-agentic-development-timeline-slide.jpg',
+      alt: 'Timeline slide: vibe coding, context engineering and spec-driven development, where most teams are, then harness, loop and graph engineering, where this flow sits',
+      caption: 'How agentic development got here, from vibe coding to graph engineering',
+    },
+    {
+      src: '/static/images/blog-content-images/sitecore-symposium-2026-developer-takeaways-from-marketingrewired/harness-engineering-repo-qr-slide.jpg',
+      alt: "Rob Earlam's closing slide: the open source harness repo, a half-built site with backlog items left for you to finish",
+      caption: 'Rob Earlam\'s "Try this for yourself" slide',
+    },
+    {
+      src: '/static/images/blog-content-images/sitecore-symposium-2026-developer-takeaways-from-marketingrewired/harness-skills-and-flow-qr-closing-slide.jpg',
+      alt: "Christian Hahn's closing slide with QR codes for the skills and flow repos: you leave the IDE to decide, never to operate",
+      caption: "Christian Hahn's closing slide",
+    },
+  ]}
+/>
+
+Christian was upfront that he doesn't write or even read code anymore, and that he can go all-in because his demo sites aren't customer projects. Is it production-ready? "It's a level of trust." He's experimenting with auto-merging small, easily revertible PRs while an agent flags the big ones for a human. Most teams will land somewhere between Rob's tight guardrails and Christian's hands-off approach. Start with one agent, measure everything, and loosen the reins as trust is earned.
+
+#YOLO
+
+### Marketplace Roadmap
+
+Marketplace turned one this Symposium, and the custom-app numbers are the headline: **1,400 → 1,600 custom apps in the two weeks before the session**, alongside 41 → 55 public apps and roughly 200 catalog visits a day. As usual, everything forward-looking was framed as vision, not committed deliverables.
+
+**Live now**
+
+- **Developer Insights:** a real-time dashboard in App Studio with installs, usage events and uninstalls per app.
+- **Public share links:** public apps can be shared with anyone, without a Cloud Portal login.
+
+**Building next**
+
+- **Credentials manager:** a Sitecore-native, encrypted store for third-party credentials. The app gets the credentials without exposing them to users _or_ developers, and customers can manage and purge them. Expected **by the end of the quarter**.
+- **Agents in Marketplace (phase 1):** a new "Agent access" setting links Agentic Studio agents to your app, and one-click install brings the app and its agent in together.
+- **App ratings:** public apps only, within the next two quarters.
+
+**Future**
+
+- **Marketplace SDK v2:** per-API access instead of today's all-or-nothing permission, plus a leaner SDK with deprecated APIs removed.
+- **App maintenance from your IDE:** credentials, APIs and other app artifacts exposed through an MCP server.
+- **Agents that trigger apps** (phase 2), and **roles and access management** for who can build and install what.
+- **More event subscriptions**, so apps can react to what happens in SitecoreAI.
+- **More APIs in the SDK:** Scrunch, SitecoreAI DAM, Conversion Optimization and the Unified Data Layer. The stated goal: "any API that's publicly available should be available to you from the SDK."
+
+I'm most excited about **event subscriptions** and **selected-component context in Pages**. Today an app inside Page Builder can't tell which component the author has selected. An attendee asked about exactly that in Q&A, along with component-level extension points, and both are on the roadmap. Together, they'd let an app react to what the author is doing instead of waiting to be opened.
+
+One Q&A thread deserves a comment. When package generation was removed, a wave of content transfer apps showed up (I've been down that road myself with [Raft](/blog/2026/building-sitecore-raft-with-the-sitecoreai-content-transfer-api)). Sitecore won't pick winners; downloads and ratings are meant to surface the best app. Public apps do go through a prerequisites check and hands-on testing before approval. That's fair, but I think the process still has a gap: a new app can ship with limitations that aren't documented anywhere, even when another app in the catalog already does the same job without them.
+
+<ImageCarousel
+  slidesToShow={1}
+  aspect="1600 / 739"
+  images={[
+    {
+      src: '/static/images/blog-content-images/sitecore-symposium-2026-developer-takeaways-from-marketingrewired/marketplace-agentic-app-content-generator-demo.jpg',
+      alt: 'Page Builder demo: a Marketplace app calling the Content Generator agent from Agentic Studio and inserting hero copy onto the page',
+      caption: 'Agents in Marketplace: an app calling an Agentic Studio agent inside Page Builder',
+    },
+    {
+      src: '/static/images/blog-content-images/sitecore-symposium-2026-developer-takeaways-from-marketingrewired/marketplace-developer-insights-dashboard.jpg',
+      alt: 'App Studio Developer Insights dashboard listing apps with their installs, usage events and uninstalls',
+      caption: 'Developer Insights in App Studio',
+    },
+    {
+      src: '/static/images/blog-content-images/sitecore-symposium-2026-developer-takeaways-from-marketingrewired/marketplace-sdk-apis-available-and-coming.jpg',
+      alt: 'Slide listing the APIs in the Marketplace SDK available today, such as the Agent, Pages and Sites APIs, and those coming up, such as Scrunch and SitecoreAI DAM',
+      caption: 'APIs in the Marketplace SDK, available today and coming up',
+    },
+  ]}
+/>
+
+### Sitecore DAM
+
+We've already started using the Media Library beta (SitecoreAI DAM), and **focal points** have been a nice win for responsive crops. Next on my wish list: built-in bulk media upload and workflows.
+
+I'll admit I left the DAM session confused about which product is which. Part of that is the naming: the keynote described SitecoreAI DAM as "formerly Content Hub," and the changelog says references to SitecoreAI DAM also apply to Content Hub. I reached out to our account rep to untangle it:
+
+| Product                                        | What it is                                                                                                                          |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| **Content Editor Media Library**               | The classic media library. Media items are stored in your content tree.                                                             |
+| **Media Library (beta)**, aka "SitecoreAI DAM" | A lightweight media library built on Content Hub and integrated into SitecoreAI.                                                    |
+| **Content Hub**                                | A standalone, full digital asset management application. It can be integrated with SitecoreAI but requires a separate subscription. |
+
+The docs add one more wrinkle: today an instance gets [a single DAM experience](https://doc.sitecore.com/sai/en/users/sitecoreai/manage-media/manage-media.html), either the modern Media Library or Content Hub, and Content Hub customers won't see the modern Media Library. A unified media picker across both is on the roadmap (more on that below).
+
+The session itself walked a DAM maturity model from 1.0 (a standalone library) to 4.0 (a "responder" that starts from signals, like what AI answers say about your brand). Most customers sit between 1.0 and 2.0. The roadmap items most relevant to developers:
+
+| Item                               | Status (per the slides) | Why it matters                                                           |
+| ---------------------------------- | ----------------------- | ------------------------------------------------------------------------ |
+| Public link activation date        | Soon                    | Assets become available on a schedule, like scheduled publishing         |
+| C2PA validation                    | Soon                    | Warns before publishing to a market where an AI-usage label is mandatory |
+| Librarian MCP                      | Soon                    | Accept or decline asset changes that agents propose                      |
+| Scrunch reporting in the DAM       | Soon                    | AI visibility signals linked to assets                                   |
+| Drill-down reports with extraction | Future                  | Performance data exported where agents can act on it                     |
+
+One slide summed up the whole agent story: **"Agents act. People own the decisions that matter."**
+
+## MVP Summit
+
+Friday morning was the MVP Summit, and it opened with two presenters performing live alongside an AI-generated parody music video. You haven't lived until you've heard a room of Sitecore MVPs learn to "fight for your right… to get cited!" I'm proud to be on this year's MVP list, too.
+
+<ImageCarousel
+  aspect="1600 / 739"
+  images={[
+    {
+      src: '/static/images/blog-content-images/sitecore-symposium-2026-developer-takeaways-from-marketingrewired/mvp-summit-ai-music-video-agents-running-hotter.jpg',
+      alt: 'MVP Summit stage with an AI-generated parody music video captioned "Agents running hotter got the whole crowd inspired"',
+    },
+    {
+      src: '/static/images/blog-content-images/sitecore-symposium-2026-developer-takeaways-from-marketingrewired/mvp-summit-ai-music-video-fight-for-your-right.jpg',
+      alt: 'AI-generated parody music video on the MVP Summit screen captioned "for your right!"',
+    },
+    {
+      src: '/static/images/blog-content-images/sitecore-symposium-2026-developer-takeaways-from-marketingrewired/mvp-summit-ai-music-video-to-get-cited.jpg',
+      alt: 'AI-generated parody music video on the MVP Summit screen captioned "to get cited!"',
+    },
+    {
+      src: '/static/images/blog-content-images/sitecore-symposium-2026-developer-takeaways-from-marketingrewired/2026-mvp-list.jpg',
+      alt: 'Slide listing the names of the 2026 Sitecore Most Valuable Professionals',
+    },
+  ]}
+/>
+
+Sitecore announced a new **MVP access program**:
+
+- **Scrunch for every MVP**, for as long as you hold MVP status. No application and no waitlist.
+- **SitecoreAI environments** for MVPs who don't already have access through a partner: 50 environments, two months each, requested through the MVP mailbox, which Sebastian from the MVP program runs.
+
+The Scrunch CEO and co-founder took questions next, and a few answers matter for developers:
+
+- **Scrunch was built API-first and MCP-first** from day one, which is why its signals were flowing into SitecoreAI within about a month of joining, ahead of the DAM and CMS integrations.
+- **APIs and MCP are included** in the MVP license. The API docs are public, so you can start exploring before you have access. Agent Pages, which needs a CDN-layer integration on the customer's site, isn't in the initial MVP scope.
+- **They want builders, not a services arm.** Scrunch came into the acquisition with 100+ agency partners building dashboards and tooling on its APIs, and the explicit ask was for partners and MVPs to build on top of it.
+- **Harmonizing data** across search analytics, CDP, audiences, Scrunch and GA4 is on their radar: "more to come… before next Symposium."
+
+## SitecoreAI Roadmap
+
+The roadmap segment was a quick list with few dates, so read this as direction rather than a release schedule. Keep an eye on the changelog, which [moved to doc.sitecore.com](https://doc.sitecore.com/changelog/sitecoreai/09112026/sitecore-changelog-is-moving-to-the-documentation-site) during Symposium week.
+
+- **CMS: improved publishing visibility.** This builds on what already shipped: the publishing jobs table, the [Publishing REST API](https://api-docs.sitecore.com/xmc/publishing-api) and the [publishing status labels](https://doc.sitecore.com/changelog/sitecoreai/09062026/introducing-publishing-insights-across-site%2c-page%2c-and-datasource) added in June.
+- **DAM: an MCP server and one media picker.**
+  - **DAM MCP servers for asset metadata.** No public docs yet, but the [DAM Assets and Context APIs](https://doc.sitecore.com/changelog/sitecoreai/17112026/early-access-dam-apis-for-sitecoreai-dam-and-content-hub) went into Early Access on November 17, and the Marketer MCP already has `search_assets` and `update_asset` tools.
+  - **One media picker for both the Media Library and the DAM.** Given the either/or setup described above, this matters most for Content Hub customers.
+- **Search (SitecoreAI search experiences).** PDF indexing is already [rolling out through anchor indexing on site sources](https://doc.sitecore.com/changelog/sitecoreai/11112026/new-document-indexing-capabilities-for-site-sources-in-sitecoreai) as of November 11. Still to come:
+  - search Q&A and AI-generated summaries
+  - API crawler indexing
+  - federated search, meaning one ranked result set across several sources
+  - external data targeting
+
+  Q&A and the API crawler already exist in standalone Sitecore Search, so these are new for search experiences inside SitecoreAI. Until the crawler lands, [push sources and the Ingestion Service API](https://doc.sitecore.com/sai/en/developers/sitecoreai/search-experiences/ingestion-service-api.html) are how you get non-crawlable content into the index.
+
+- **Sitecore Forms: tracking and analytics improvements.** No specifics were shared. Today's baseline is the [Forms dashboard](https://doc.sitecore.com/sai/en/users/sitecoreai/get-performance-insights/forms-performance-dashboard.html) plus the Cloud SDK `FORM` event.
+
+One action item while you're here: if you use standalone Sitecore Search, Search and Events API calls in the US and APSE2 regions [must send an API key or access token starting December 15, 2026](https://doc.sitecore.com/changelog/search/07102026/updated%3a-action-needed%3a-api-key-authorization-will-become-mandatory-for-sitecore-search-and-events-apis-%28us-and-apse2%29-), or they'll start returning 401s.
+
+Between harnesses that build inline-editable components end to end, a Marketplace that keeps opening up APIs and events, and MCP showing up in nearly every roadmap item, this was a Symposium that rewarded developers who have already started building with AI. See you at the next one.

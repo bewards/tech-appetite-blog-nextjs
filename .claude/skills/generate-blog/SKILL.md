@@ -52,6 +52,14 @@ Match this voice. It was distilled from the existing posts in `data/blog`.
   user adds humor themselves. No gratuitous emoji.
 - **Pacing:** Concise, low-filler. Use "Let's…" to bring the reader along. Present tense
   for instructions, past tense for the story of what happened.
+- **Lead with the real subject and a real verb.** Don't open a sentence with an empty
+  label that the rest of the sentence has to explain: "The session not to miss was…",
+  "The part I liked most is…", "The big announcement was…", "The proof point came
+  from…", "X is where Y comes in", "The line that sums it up: …". Name who did what:
+  "Sitecore announced an MVP access program", "IFS took its citation rate from under
+  50% to over 75%". If something matters, the facts show it; don't announce that it
+  matters first. Use a colon only to introduce a list or code, not as a drumroll before
+  the point.
 - **No filler.** Every paragraph must support the technical solution. Cut marketing
   fluff, restated headings, and generic "in today's fast-paced world" intros.
 
@@ -242,14 +250,40 @@ Write the post in the Voice & Tone DNA above. Preserve the author's real artifac
 endpoints — these are the substance. Structure with clear headings and the appropriate
 narrative arc. Keep it concise.
 
+**The author's prose is a rough draft, not copy.** `post.txt` is written fast. Its
+sentences tell you *what* to say, not *how* to say it:
+
+- Fixing typos is the minimum, not the job. A sentence that only got its spelling fixed
+  isn't finished. Rewrite run-ons, dangling clauses, mixed metaphors and piled-up hedges
+  ("honestly", "really", "so that… instead of…") into clean sentences.
+- Keep the author's point, their opinions and the phrases they clearly chose on purpose
+  (a joke, a quoted phrase like "head in the clouds", an emoji they asked for). Drop the
+  rest of the original wording when a rewrite reads better.
+- Parenthetical and bracketed notes are instructions, not content: "(craft this with
+  other context, not word for word)", "end this with #YOLO", `:planeemoji`,
+  `[marketing-centric blog post]`. Follow them and never leave them in the post. "Not
+  word for word" means write a new paragraph informed by the rest of the notes and
+  `context.md`, not a cleaned-up copy.
+- Text stays verbatim only for artifacts (code, JSON, paths, GUIDs, error text) and
+  direct quotes the notes mark as quotes.
+- This applies equally to prose the author adds later in the conversation ("add a line
+  saying…").
+
+Before presenting the draft, compare every paragraph that came from the author's prose
+with its source. If it still follows the source sentence by sentence, rewrite it.
+
+Then reread every sentence that opens with "The" + a label + "is/was" (or ends its first
+clause in a colon) and rewrite it subject-first (see **Lead with the real subject** above).
+
 Include the `<TLDR>` callout after the intro (see **TLDR** above). Write it last, once
 the body is settled, so it summarizes what the post actually says.
 
 ### 9. Confirm, then write (per folder)
 
 For **each** pending folder, before writing anything:
-1. Present the proposed **title, date, tags, summary**, the **image copy plan**, and any
-   **new JSX components** you'd create.
+1. Present the proposed **title, date, tags, summary**, the **image copy plan**, any
+   **new JSX components** you'd create, and the **drafted intro paragraph(s)** (that's
+   where the author's own wording most often lands, so it's the first thing to check).
 2. Wait for the user's approval (or edits).
 3. On approval:
    - Write the post to `data/blog/<year>/<slug>.mdx` (year from the post date; create the
@@ -258,8 +292,9 @@ For **each** pending folder, before writing anything:
      `blog-thumbnails/` if custom).
    - Optimize the copied images in place (step 6).
    - Create any approved JSX components in `components/jsx/`.
-   - **Rename the source folder** to append ` [done]` (e.g.
-     `page builder media upload failed for page author [done]`) so it's skipped next run.
+   - **Rename the source folder** to prefix it with `[done] ` (e.g.
+     `[done] page builder media upload failed for page author`) so it's skipped next run.
+     The prefix keeps finished folders sorted together at the top of `.genblog/`.
 
 Do this for every pending folder, confirming each one individually.
 
@@ -280,8 +315,9 @@ Do this for every pending folder, confirming each one individually.
 | `draft` | always `false` |
 | Max tags | 5 |
 | TLDR | `<TLDR>` from `@/components/jsx/tldr` on **every** post, after the intro; plain language, 1–3 code spans max |
+| Author prose in notes | Rough draft: rewrite it, don't just fix typos. Parenthetical notes are instructions, never content |
 | Custom components | `components/jsx/` (import after frontmatter) |
-| Mark done | rename folder + ` [done]` **after approval** |
+| Mark done | rename folder to `[done] <folder>` (prefix) **after approval** |
 
 ## Notes
 
