@@ -328,3 +328,6 @@ Do this for every pending folder, confirming each one individually.
   titles, Prism syntax highlighting, and Mermaid diagrams (` ```mermaid ` fences, rendered
   client-side with the hand-drawn look and the site's light/dark theme) — use
   language-tagged fences for code.
+- Escape dollar signs in prose as `\$` (`\$2,000`, `under \$500`). KaTeX math is on, so
+  two `$` in one paragraph render everything between them as a formula. Code spans and
+  fences are safe and need no escaping.
